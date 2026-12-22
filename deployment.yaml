@@ -18,15 +18,15 @@ spec:
         runAsNonRoot: true
       containers:
         - name: web
-          image: ghcr.io/laurenrunion/hello-mallards:v1.0.0   # <- your GitHub user/org, lowercase
+          image: ghcr.io/laurenrunion/hello-mallards:v1.0.0 
           ports:
             - name: http
               containerPort: 8080
           env:
             - name: MESSAGE
-              value: "Hi"   # no apostrophes, they break the nginx config
+              value: "Hi"  
             - name: BG_COLOR
-              value: "#2563eb"        # blue. v1.1.0 -> change to green "#16a34a"
+              value: "#2563eb"  
             - name: APP_VERSION
               value: "v1.0.0"
           readinessProbe:
