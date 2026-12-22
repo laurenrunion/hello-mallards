@@ -28,7 +28,7 @@ spec:
             - name: BG_COLOR
               value: "#2563eb"        # blue. v1.1.0 -> change to green "#16a34a"
             - name: APP_VERSION
-              value: "v1.0.1"
+              value: "v1.0.0"
           readinessProbe:
             httpGet:
               path: /healthz
