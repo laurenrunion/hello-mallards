@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-mallards
+  labels:
+    app: hello-mallards
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-mallards
+  template:
+    metadata:
+      labels:
+        app: hello-mallards
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: web
+          image: ghcr.io/REPLACE_ME/hello-mallards:v1.0.0   # <- your GitHub user/org, lowercase
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: MESSAGE
+              value: "Hello from Lauren's app!"
+            - name: BG_COLOR
+              value: "#2563eb"        # blue. v1.1.0 -> change to green "#16a34a"
+            - name: APP_VERSION
+              value: "v1.0.0"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi

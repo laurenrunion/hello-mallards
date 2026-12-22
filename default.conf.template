@@ -1,0 +1,17 @@
+server {
+    listen       8080;
+    server_name  _;
+
+    # health check for the readiness/liveness probes
+    location = /healthz {
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # the whole page. ${...} come from env vars, $hostname is the pod name (filled by nginx)
+    location / {
+        default_type text/html;
+        add_header Cache-Control "no-store";
+        return 200 '<!doctype html><html><head><meta charset="utf-8"><title>${APP_TITLE}</title><style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:${BG_COLOR};color:#fff;text-align:center}h1{font-size:4rem;margin:0 1rem}p{font-size:1.25rem;opacity:.85}</style></head><body><h1>${MESSAGE}</h1><p>version ${APP_VERSION} &middot; served by pod $hostname</p></body></html>';
+    }
+}

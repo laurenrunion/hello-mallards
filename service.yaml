@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-mallards
+  labels:
+    app: hello-mallards
+spec:
+  type: ClusterIP
+  selector:
+    app: hello-mallards
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
