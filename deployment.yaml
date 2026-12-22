@@ -18,7 +18,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: web
-          image: ghcr.io/REPLACE_ME/hello-mallards:v1.0.0   # <- your GitHub user/org, lowercase
+          image: ghcr.io/laurenrunion/hello-mallards:v1.0.0   # <- your GitHub user/org, lowercase
           ports:
             - name: http
               containerPort: 8080
